@@ -11,7 +11,7 @@
 
 set -u
 
-all_trackers="ivy roadhouse equator sheridan"
+all_trackers="ivy conductor roadhouse equator sheridan"
 user_domain="gui/$(id -u)"
 launch_agents_dir="$HOME/Library/LaunchAgents"
 
@@ -32,6 +32,7 @@ Commands:
 
 Trackers:
   ivy
+  conductor
   roadhouse
   equator
   sheridan
@@ -54,6 +55,7 @@ EOF
 tracker_label() {
     case "$1" in
         ivy)       echo "com.unit-tracker.hai-ivy-track" ;;
+        conductor) echo "com.unit-tracker.hai-conductor-track" ;;
         roadhouse) echo "com.unit-tracker.hai-roadhouse-tracker" ;;
         equator)   echo "com.unit-tracker.hai-equator-track" ;;
         sheridan)  echo "com.unit-tracker.sheridan" ;;
@@ -155,7 +157,7 @@ fi
 target=$2
 if [ "$target" != "all" ] && ! tracker_label "$target" >/dev/null; then
     echo "Unknown tracker: $target" >&2
-    echo "Choose ivy, roadhouse, equator, sheridan, or all." >&2
+    echo "Choose ivy, conductor, roadhouse, equator, sheridan, or all." >&2
     exit 2
 fi
 
