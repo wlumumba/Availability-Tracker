@@ -6,8 +6,8 @@ from tenacity import retry, retry_if_result, stop_after_attempt, wait_exponentia
 from session_manager import get_session
 from util import compute_hash, read_last_hash, write_hash
 
-tracker_name = "hai_ivy_track"
-product_desc = "HAI Ivy"
+tracker_name = "hai_conductor_track"
+product_desc = "HAI Conductor"
 hash_file_path = f"{os.getenv('HASH_DIR', 'hashes')}/{tracker_name}.txt"
 MAX_RETRIES = 3
 
@@ -33,7 +33,7 @@ def _print_retry(retry_state):
     before_sleep=_print_retry,
     retry_error_callback=lambda state: state.outcome.result(),
 )
-def _get_ivy_response(session, api_url, headers):
+def _get_conductor_response(session, api_url, headers):
     return session.get(api_url, headers=headers, timeout=20)
 
 
@@ -55,24 +55,26 @@ def fetch():
         "accept": "application/json, text/plain, */*",
         "referer": (
             "https://ai.joinhandshake.com/fellow/"
-            "aebaf7d0-8cc1-4b11-82bc-3a57a2f4ff4f/tasks"
+            "3460bd69-84c4-460c-8b73-c586611cf9a4/tasks"
         ),
-        "cookie": os.getenv("hai_ivy_track_cookie", os.getenv("hai_evaluator_cookie", "")),
+        "cookie": os.getenv(
+            "hai_conductor_track_cookie", os.getenv("hai_evaluator_cookie", "")
+        ),
     }
 
     try:
         session = get_session()
-        response = _get_ivy_response(session, api_url, headers)
+        response = _get_conductor_response(session, api_url, headers)
         if response.status_code == 200:
             return response.json()
 
         return (
             "failure",
-            f"Ivy API failed to fetch data (Status {response.status_code}) ",
+            f"Conductor API failed to fetch data (Status {response.status_code}) ",
             f"body: {response.text}",
         )
     except Exception as exc:
-        return ("failure", "Ivy API fetch exception: ", str(exc))
+        return ("failure", "Conductor API fetch exception: ", str(exc))
 
 
 def process(response):
